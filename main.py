@@ -7,15 +7,16 @@
 #  создать конфиг для логгера
 #  создать volume и писать логи туда
 
+import logging
 import os
 import sys
 import time
-import logging
 from datetime import datetime
 
 import requests
 from dotenv import load_dotenv
-from telegram_bot import send_tg_message, check_posts_sent, send_error_message
+
+from telegram_bot import check_posts_sent, send_error_message, send_tg_message
 
 load_dotenv()
 
@@ -37,8 +38,8 @@ logger.addHandler(stream_handler)
 VK_ACCESS_TOKEN: str = os.getenv('VK_ACCESS_TOKEN')
 VK_API_VER: str = os.getenv('VK_API_VER')
 NUMBER_OF_POSTS_TO_PARSE: str = os.getenv('NUMBER_OF_POSTS_TO_PARSE')
-GROUPS: list[str, ...] = os.getenv('GROUPS').split(',')
-KEYWORDS: list[str, ...] = os.getenv('KEYWORDS').split(',')
+GROUPS: list[str] = os.getenv('GROUPS').split(',')
+KEYWORDS: list[str] = os.getenv('KEYWORDS').split(',')
 TELEGRAM_BOT: bool = eval(os.getenv('TELEGRAM_BOT'))
 if TELEGRAM_BOT:
     try:

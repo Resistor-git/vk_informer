@@ -1,6 +1,11 @@
 .git
 .env
+__pycache__
+*.pyc
+*.session
+*.session-journal
 
 # IDE
 .idea
 .vscode
+.qodo
