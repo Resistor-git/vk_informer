@@ -53,4 +53,4 @@ jobs:
               ${{ secrets.DOCKERHUB_USERNAME }}/vk_informer
             sudo docker ps --filter name=vk_informer_container --filter status=running \
             --format '{{.Names}}' | grep -q vk_informer_container
-            sudo docker system prune -f
+            sudo docker image prune -f
