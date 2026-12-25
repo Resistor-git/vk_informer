@@ -49,7 +49,7 @@ jobs:
               --name vk_informer_container \
               --env-file .env \
               --restart on-failure:5 \
-              -v vk_informer/logs:/app/logs \
+              -v ./vk_informer/logs:/app/logs \
               ${{ secrets.DOCKERHUB_USERNAME }}/vk_informer
             docker ps --filter name=vk_informer_container --filter status=running \
             --format '{{.Names}}' | grep -q vk_informer_container
