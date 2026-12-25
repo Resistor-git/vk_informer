@@ -42,8 +42,8 @@ jobs:
             cd vk_informer
             sudo docker pull ${{ secrets.DOCKERHUB_USERNAME }}/vk_informer
             if docker container inspect vk_informer_container >/dev/null 2>&1; then
-              docker stop -t 15 vk_informer_container
-              docker rm vk_informer_container
+              sudo docker stop -t 15 vk_informer_container
+              sudo docker rm vk_informer_container
             fi
             sudo docker run -d \
               --name vk_informer_container \
