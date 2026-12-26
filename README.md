@@ -23,6 +23,16 @@ _Remember: in order to get messages from any telegram bot you should first send 
 
 Launch `main.py`. For Windows it would be `py main.py` in terminal/cmd.
 
+## Docker
+You may run the program in container with something like
+ ```
+ docker run -d --name vk_informer_container \
+  --env-file ./.env \
+  --restart unless-stopped \
+  -v ./logs:/app/logs \
+  imagename:latest
+  ```
+
 ## Telegram messages
 If you want to get messages in telegram:
 * Set `TELEGRAM_BOT` in .env to `True`
